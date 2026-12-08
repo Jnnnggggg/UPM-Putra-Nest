@@ -1,0 +1,1213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putra Nest | Personal Learning Space</title>
+
+<style>
+:root {
+  --green: #073d2b;
+  --green2: #14734c;
+  --light: #e7f2e9;
+  --bg: #f5f8f3;
+  --white: #ffffff;
+  --text: #203128;
+  --muted: #718077;
+  --border: #dce6dc;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 240px;
+  background: var(--green);
+  color: white;
+  padding: 25px 15px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 30px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #bcdac6;
+  margin-top: 5px;
+}
+
+.nav button {
+  width: 100%;
+  background: transparent;
+  color: white;
+  text-align: left;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 7px;
+}
+
+.nav button:hover,
+.nav button.active {
+  background: #ffffff25;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.content {
+  padding: 30px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: var(--green);
+}
+
+h2 {
+  font-size: 19px;
+  color: var(--green);
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #073d2b, #218054);
+  color: white;
+  border-radius: 18px;
+  padding: 40px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #e0eee4;
+  max-width: 550px;
+}
+
+.btn {
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.secondary {
+  background: var(--light);
+  color: var(--green);
+}
+
+.white-btn {
+  background: white;
+  color: var(--green);
+}
+
+/* CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--green2);
+  margin: 10px 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 7px 0 14px;
+  background: white;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* TASKS */
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f7faf7;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 9px 0;
+}
+
+.task input {
+  width: auto;
+  margin: 0;
+}
+
+.task-info {
+  flex: 1;
+  font-size: 13px;
+}
+
+.task-info small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.tag {
+  background: #fff0d0;
+  color: #805b13;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.delete {
+  background: #ffe9e5;
+  color: #a33;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+
+/* TIMETABLE */
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.day {
+  background: #f7faf7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 120px;
+}
+
+.event {
+  background: #dcefe1;
+  padding: 9px;
+  margin-top: 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.event small {
+  display: block;
+  margin-top: 5px;
+}
+
+/* QUIZ */
+
+.option {
+  display: block;
+  width: 100%;
+  background: #f7faf7;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+  text-align: left;
+  margin: 9px 0;
+}
+
+.option:hover {
+  background: var(--light);
+}
+
+.correct {
+  background: #d9f2df;
+  border-color: #23834d;
+}
+
+.wrong {
+  background: #ffe6e0;
+  border-color: #cc6655;
+}
+
+/* PROGRESS */
+
+.progress {
+  height: 10px;
+  background: #e8eee8;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+
+.progress span {
+  display: block;
+  background: #218054;
+  height: 100%;
+}
+
+/* ASSISTANT */
+
+.answer {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 17px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  min-height: 150px;
+}
+
+/* DARK MODE */
+
+body.dark {
+  --bg: #101b15;
+  --white: #1b2b21;
+  --text: #e8f0e9;
+  --border: #394b3e;
+  --light: #263e2e;
+  --muted: #b4c5b9;
+}
+
+body.dark .topbar,
+body.dark .card,
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: #1b2b21;
+  color: white;
+}
+
+body.dark .task,
+body.dark .day,
+body.dark .option {
+  background: #26382b;
+  color: white;
+}
+
+body.dark h1,
+body.dark h2 {
+  color: #b9e0c3;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .week {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .logo {
+    font-size: 19px;
+    margin-bottom: 5px;
+  }
+
+  .logo small {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .nav button {
+    white-space: nowrap;
+    width: auto;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .week {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">
+⌂ PUTRA NEST
+<small>YOUR PERSONAL LEARNING SPACE</small>
+</div>
+
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)">⌂ Overview</button>
+<button onclick="showPage('timetable',this)">▦ Timetable</button>
+<button onclick="showPage('assignments',this)">✓ Assignments</button>
+<button onclick="showPage('assistant',this)">✦ AI Assistant</button>
+<button onclick="showPage('quiz',this)">▤ Quizzes</button>
+<button onclick="showPage('materials',this)">▣ Materials</button>
+<button onclick="showPage('progress',this)">◔ Progress</button>
+</nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<b id="pageTitle">Overview</b>
+<button class="btn secondary" onclick="toggleDark()">☾ Dark Mode</button>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+<h1>Learn Smarter.<br>Stay Organised.</h1>
+<p>
+Welcome to Putra Nest, your personal learning space.
+Manage your classes, assignments, study materials
+and learning progress in one platform.
+</p>
+<button class="btn white-btn"
+onclick="showPage('timetable')">
+Explore Timetable →
+</button>
+</div>
+
+<div class="stats">
+
+<div class="card">
+<div class="muted">Pending Assignments</div>
+<div class="stat-number" id="pendingCount">0</div>
+</div>
+
+<div class="card">
+<div class="muted">Completed Assignments</div>
+<div class="stat-number" id="completedCount">0</div>
+</div>
+
+<div class="card">
+<div class="muted">Saved Materials</div>
+<div class="stat-number" id="materialCount">0</div>
+</div>
+
+<div class="card">
+<div class="muted">Quiz Accuracy</div>
+<div class="stat-number" id="accuracy">0%</div>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>Upcoming Assignments</h2>
+<div id="dashboardTasks"></div>
+<button class="btn secondary"
+onclick="showPage('assignments')">
+Manage Assignments
+</button>
+</div>
+
+<div class="card">
+<h2>Learning Progress</h2>
+<p class="muted">Assignment completion rate</p>
+<h2 id="completionText">0%</h2>
+<div class="progress">
+<span id="completionBar" style="width:0%"></span>
+</div>
+<button class="btn secondary"
+onclick="showPage('progress')">
+View Progress
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- TIMETABLE -->
+
+<section id="timetable" class="page">
+
+<h1>Smart Timetable</h1>
+<p class="muted">Organise your weekly classes and study sessions.</p>
+
+<div class="card">
+
+<h2>Add New Activity</h2>
+
+<input id="eventName" placeholder="Activity name">
+
+<select id="eventDay">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+</select>
+
+<input type="time" id="eventTime">
+
+<button class="btn primary" onclick="addEvent()">
++ Add Activity
+</button>
+
+</div>
+
+<div class="card">
+<h2>Weekly Schedule</h2>
+<div class="week" id="week"></div>
+</div>
+
+</section>
+
+<!-- ASSIGNMENTS -->
+
+<section id="assignments" class="page">
+
+<h1>Assignment Manager</h1>
+<p class="muted">Keep track of your coursework and deadlines.</p>
+
+<div class="card">
+
+<h2>Add Assignment</h2>
+
+<label>Assignment Title</label>
+<input id="taskName" placeholder="Enter assignment title">
+
+<label>Course</label>
+<input id="taskCourse" placeholder="Enter course name">
+
+<label>Deadline</label>
+<input type="date" id="taskDate">
+
+<label>Priority</label>
+<select id="taskPriority">
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+
+<button class="btn primary" onclick="addTask()">
++ Add Assignment
+</button>
+
+</div>
+
+<div class="card">
+<h2>My Assignments</h2>
+<div id="taskList"></div>
+</div>
+
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section id="assistant" class="page">
+
+<h1>AI Learning Assistant</h1>
+<p class="muted">
+Get help understanding difficult concepts from your lecture notes.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h2>Lecture Notes</h2>
+
+<textarea id="notes"
+placeholder="Paste your lecture notes here..."></textarea>
+
+<button class="btn primary" onclick="explainNotes()">
+✦ Explain My Notes
+</button>
+
+</div>
+
+<div class="card">
+<h2>Explanation</h2>
+<div class="answer" id="explanation">
+Your explanation will appear here.
+</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Study Helper Chat</h2>
+<div id="chatMessages" class="answer">
+Hello! Ask me how to use Putra Nest or how to organise your studies.
+</div>
+<input id="chatInput" placeholder="Ask a question..."
+onkeydown="if(event.key==='Enter')sendChat()">
+<button class="btn primary" onclick="sendChat()">Send</button>
+<p class="muted">Demo assistant. Connect an AI API for real AI answers.</p>
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="page">
+
+<h1>Quizzes & Practice</h1>
+<p class="muted">Test your understanding through interactive questions.</p>
+
+<div class="card">
+
+<div id="questionArea"></div>
+
+<div id="quizFeedback"></div>
+
+<button class="btn primary" id="nextButton"
+onclick="nextQuestion()" disabled>
+Next Question
+</button>
+
+<button class="btn secondary" onclick="restartQuiz()">
+Restart Quiz
+</button>
+
+</div>
+
+</section>
+
+<!-- MATERIALS -->
+
+<section id="materials" class="page">
+
+<h1>Learning Materials</h1>
+<p class="muted">Save and organise your lecture resources.</p>
+
+<div class="card">
+
+<h2>Add Learning Material</h2>
+
+<input id="materialName" placeholder="Resource title">
+
+<input id="materialCourse" placeholder="Course name">
+
+<input id="materialLink" placeholder="Resource URL (optional)">
+
+<button class="btn primary" onclick="addMaterial()">
++ Save Material
+</button>
+
+</div>
+
+<div class="card">
+<h2>My Resources</h2>
+<div id="materialList"></div>
+</div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section id="progress" class="page">
+
+<h1>My Learning Progress</h1>
+<p class="muted">Monitor your learning performance.</p>
+
+<div class="grid">
+
+<div class="card">
+<h2>Assignment Completion</h2>
+<h1 id="progressAssignment">0%</h1>
+<div class="progress">
+<span id="progressAssignmentBar" style="width:0%"></span>
+</div>
+</div>
+
+<div class="card">
+<h2>Quiz Performance</h2>
+<h1 id="progressQuiz">0%</h1>
+<div class="progress">
+<span id="progressQuizBar" style="width:0%"></span>
+</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Study Statistics</h2>
+<p id="statistics"></p>
+</div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+function showPage(id,button) {
+
+  document.querySelectorAll('.page')
+    .forEach(p=>p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button')
+    .forEach(b=>b.classList.remove('active'));
+
+  if(button) button.classList.add('active');
+
+  document.getElementById('pageTitle').textContent =
+    id.charAt(0).toUpperCase()+id.slice(1);
+
+  render();
+}
+
+/* DARK MODE */
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+
+  localStorage.setItem(
+    'darkMode',
+    document.body.classList.contains('dark')
+  );
+}
+
+if(localStorage.getItem('darkMode')==='true') {
+  document.body.classList.add('dark');
+}
+
+/* DATA STORAGE */
+
+function loadData(key,defaultValue) {
+  return JSON.parse(localStorage.getItem(key) || 'null')
+    ?? defaultValue;
+}
+
+function saveData(key,data) {
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+let tasks = loadData('pn_tasks',[]);
+let events = loadData('pn_events',[]);
+let materials = loadData('pn_materials',[]);
+let attempts = loadData('pn_attempts',0);
+let correct = loadData('pn_correct',0);
+
+/* ASSIGNMENTS */
+
+function addTask() {
+
+  let name=document.getElementById('taskName').value.trim();
+  let course=document.getElementById('taskCourse').value.trim();
+  let date=document.getElementById('taskDate').value;
+  let priority=document.getElementById('taskPriority').value;
+
+  if(!name || !course || !date) {
+    alert('Please complete all assignment details.');
+    return;
+  }
+
+  tasks.push({
+    id:Date.now(),
+    name,
+    course,
+    date,
+    priority,
+    done:false
+  });
+
+  saveData('pn_tasks',tasks);
+
+  document.getElementById('taskName').value='';
+  document.getElementById('taskCourse').value='';
+  document.getElementById('taskDate').value='';
+
+  render();
+}
+
+function toggleTask(id) {
+
+  tasks=tasks.map(t=>
+    t.id===id ? {...t,done:!t.done}:t
+  );
+
+  saveData('pn_tasks',tasks);
+  render();
+}
+
+function deleteTask(id) {
+
+  tasks=tasks.filter(t=>t.id!==id);
+
+  saveData('pn_tasks',tasks);
+  render();
+}
+
+/* TIMETABLE */
+
+function addEvent() {
+
+  let name=document.getElementById('eventName').value.trim();
+  let day=document.getElementById('eventDay').value;
+  let time=document.getElementById('eventTime').value;
+
+  if(!name || !time) {
+    alert('Enter the activity and time.');
+    return;
+  }
+
+  events.push({id:Date.now(),name,day,time});
+
+  saveData('pn_events',events);
+
+  document.getElementById('eventName').value='';
+
+  render();
+}
+
+function deleteEvent(id) {
+
+  events=events.filter(e=>e.id!==id);
+
+  saveData('pn_events',events);
+  render();
+}
+
+/* MATERIALS */
+
+function addMaterial() {
+
+  let name=document.getElementById('materialName').value.trim();
+  let course=document.getElementById('materialCourse').value.trim();
+  let link=document.getElementById('materialLink').value.trim();
+
+  if(!name || !course) {
+    alert('Please enter the title and course.');
+    return;
+  }
+
+  if(link && !/^https?:\/\//i.test(link)) {
+    alert('Please enter a valid URL.');
+    return;
+  }
+
+  materials.push({
+    id:Date.now(),
+    name,
+    course,
+    link
+  });
+
+  saveData('pn_materials',materials);
+
+  document.getElementById('materialName').value='';
+  document.getElementById('materialCourse').value='';
+  document.getElementById('materialLink').value='';
+
+  render();
+}
+
+function deleteMaterial(id) {
+
+  materials=materials.filter(m=>m.id!==id);
+
+  saveData('pn_materials',materials);
+  render();
+}
+
+/* QUIZ */
+
+const questions=[
+  {
+    q:'What does opportunity cost mean?',
+    a:['Total expenditure','Next best alternative sacrificed','Total revenue','Market price'],
+    correct:1,
+    explain:'Opportunity cost is the value of the next best alternative given up.'
+  },
+  {
+    q:'Which input represents employees involved in production?',
+    a:['Capital','Data','Labour','Technology'],
+    correct:2,
+    explain:'Labour includes developers, designers and other employees.'
+  },
+  {
+    q:'What is one benefit of cloud computing?',
+    a:['Removing all costs','Storing and synchronising files','Replacing students','Eliminating security'],
+    correct:1,
+    explain:'Cloud computing helps store and access learning resources across devices.'
+  },
+  {
+    q:'Which feature helps students remember deadlines?',
+    a:['Assignment reminders','Wallpaper','Screen brightness','Background music'],
+    correct:0,
+    explain:'Assignment reminders help students manage their deadlines.'
+  },
+  {
+    q:'What is an important implementation challenge?',
+    a:['Font size','Data security','Button colour','Logo design'],
+    correct:1,
+    explain:'Student information must be protected through appropriate security measures.'
+  }
+];
+
+let qIndex=0;
+let answered=false;
+
+function renderQuestion() {
+
+  let q=questions[qIndex];
+  answered=false;
+
+  document.getElementById('questionArea').innerHTML=`
+    <p>Question ${qIndex+1} of ${questions.length}</p>
+    <h2>${q.q}</h2>
+    ${q.a.map((a,i)=>`
+      <button class="option" onclick="answer(${i})">
+        ${String.fromCharCode(65+i)}. ${a}
+      </button>
+    `).join('')}
+  `;
+
+  document.getElementById('quizFeedback').textContent='';
+  document.getElementById('nextButton').disabled=true;
+}
+
+function answer(i) {
+
+  if(answered) return;
+  answered=true;
+
+  let q=questions[qIndex];
+
+  attempts++;
+  if(i===q.correct) correct++;
+
+  saveData('pn_attempts',attempts);
+  saveData('pn_correct',correct);
+
+  document.querySelectorAll('.option').forEach((b,index)=>{
+
+    if(index===q.correct) b.classList.add('correct');
+
+    if(index===i && i!==q.correct)
+      b.classList.add('wrong');
+
+    b.disabled=true;
+  });
+
+  document.getElementById('quizFeedback').textContent=
+    (i===q.correct?'Correct! ':'Not quite. ')+q.explain;
+
+  document.getElementById('nextButton').disabled=false;
+
+  render();
+}
+
+function nextQuestion() {
+
+  if(qIndex<questions.length-1) {
+    qIndex++;
+    renderQuestion();
+  } else {
+    document.getElementById('questionArea').innerHTML=
+      '<h2>Quiz Completed!</h2>';
+
+    document.getElementById('quizFeedback').textContent=
+      'Your quiz results have been saved.';
+
+    document.getElementById('nextButton').disabled=true;
+  }
+}
+
+function restartQuiz() {
+  qIndex=0;
+  renderQuestion();
+}
+
+/* AI ASSISTANT DEMO */
+
+function explainNotes() {
+
+  let notes=document.getElementById('notes').value.trim();
+
+  if(!notes) {
+    alert('Please paste your lecture notes first.');
+    return;
+  }
+
+  document.getElementById('explanation').textContent=
+    'Study Guide\n\n'+
+    'Your lecture passage:\n'+notes+
+    '\n\nKey study steps:\n'+
+    '1. Identify the main concept.\n'+
+    '2. Understand the important terminology.\n'+
+    '3. Find an example to illustrate the concept.\n'+
+    '4. Summarise the concept in your own words.\n\n'+
+    'This is a demonstration response. Connect an AI API '+
+    'to provide genuine explanations of the selected lecture content.';
+}
+
+function sendChat() {
+
+  let input=document.getElementById('chatInput');
+  let question=input.value.trim();
+
+  if(!question) return;
+
+  let answer='I can help you use Putra Nest. Try asking about assignments, timetable, quizzes or learning materials.';
+
+  let q=question.toLowerCase();
+
+  if(q.includes('assignment'))
+    answer='Go to Assignments. Enter the assignment title, course and deadline, then click Add Assignment.';
+
+  else if(q.includes('timetable'))
+    answer='Go to Smart Timetable. Enter your activity, select the day and time, then click Add Activity.';
+
+  else if(q.includes('quiz'))
+    answer='Open Quizzes to practise questions and receive instant feedback. Your scores are saved in Progress.';
+
+  else if(q.includes('material'))
+    answer='Open Learning Materials to save your lecture notes and resource links.';
+
+  else if(q.includes('hello') || q.includes('hi'))
+    answer='Hello! Welcome to Putra Nest. What would you like to study today?';
+
+  document.getElementById('chatMessages').textContent=
+    'You: '+question+'\n\nPutra Nest: '+answer;
+
+  input.value='';
+}
+
+/* DASHBOARD AND PROGRESS */
+
+function render() {
+
+  let pending=tasks.filter(t=>!t.done).length;
+  let completed=tasks.filter(t=>t.done).length;
+
+  let completion=tasks.length
+    ?Math.round(completed/tasks.length*100):0;
+
+  let accuracy=attempts
+    ?Math.round(correct/attempts*100):0;
+
+  document.getElementById('pendingCount').textContent=pending;
+  document.getElementById('completedCount').textContent=completed;
+  document.getElementById('materialCount').textContent=materials.length;
+  document.getElementById('accuracy').textContent=accuracy+'%';
+
+  document.getElementById('completionText').textContent=completion+'%';
+  document.getElementById('completionBar').style.width=completion+'%';
+
+  document.getElementById('dashboardTasks').innerHTML=
+    tasks.filter(t=>!t.done).slice(0,4).map(t=>`
+      <div class="task">
+        <div class="task-info">
+          <b>${escapeHTML(t.name)}</b>
+          <small>${escapeHTML(t.course)} · Due ${escapeHTML(t.date)}</small>
+        </div>
+      </div>
+    `).join('') || '<p class="muted">No pending assignments.</p>';
+
+  document.getElementById('taskList').innerHTML=
+    tasks.map(t=>`
+      <div class="task">
+        <input type="checkbox" ${t.done?'checked':''}
+          onchange="toggleTask(${t.id})">
+        <div class="task-info">
+          <b>${escapeHTML(t.name)}</b>
+          <small>${escapeHTML(t.course)} · ${escapeHTML(t.date)} · ${t.priority} priority</small>
+        </div>
+        <button class="delete" onclick="deleteTask(${t.id})">×</button>
+      </div>
+    `).join('') || '<p class="muted">No assignments added.</p>';
+
+  document.getElementById('week').innerHTML=
+    ['Monday','Tuesday','Wednesday','Thursday','Friday'].map(day=>`
+      <div class="day">
+        <b>${day}</b>
+        ${events.filter(e=>e.day===day).sort((a,b)=>a.time.localeCompare(b.time)).map(e=>`
+          <div class="event">
+            <b>${escapeHTML(e.name)}</b>
+            <small>${escapeHTML(e.time)}</small>
+            <button class="delete" onclick="deleteEvent(${e.id})">×</button>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+
+  document.getElementById('materialList').innerHTML=
+    materials.map(m=>`
+      <div class="task">
+        <div class="task-info">
+          <b>${escapeHTML(m.name)}</b>
+          <small>${escapeHTML(m.course)}</small>
+        </div>
+        ${m.link?`<a href="${escapeHTML(m.link)}" target="_blank" rel="noopener">Open ↗</a>`:''}
+        <button class="delete" onclick="deleteMaterial(${m.id})">×</button>
+      </div>
+    `).join('') || '<p class="muted">No resources saved.</p>';
+
+  document.getElementById('progressAssignment').textContent=completion+'%';
+  document.getElementById('progressAssignmentBar').style.width=completion+'%';
+
+  document.getElementById('progressQuiz').textContent=accuracy+'%';
+  document.getElementById('progressQuizBar').style.width=accuracy+'%';
+
+  document.getElementById('statistics').textContent=
+    completed+' assignments completed, '+
+    pending+' assignments pending, '+
+    attempts+' quiz attempts and '+
+    correct+' correct answers.';
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+render();
+renderQuestion();
+
+</script>
+</body>
+</html>
